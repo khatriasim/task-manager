@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import SessionWrapper from "@/components/sessionWrapper";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,12 +20,18 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      
+
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased relative min-h-screen`}>
+        <SessionWrapper>
+
       <div className="absolute inset-0 -z-10 h-full w-full bg-white bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
         
         {children}
       <script src="https://cdn.lordicon.com/lordicon.js"></script>
+        </SessionWrapper>
       </body>
+    
     </html>
   );
 }

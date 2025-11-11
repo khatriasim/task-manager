@@ -1,62 +1,62 @@
 "use client"
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { ToastContainer, toast } from 'react-toastify';
 import React from 'react'
 import Add from './Add'
 
-const AllTasks = () => {
-  const [showAdd, setshowAdd] = useState(false)  // Changed to null initially
-  const [tasks, settasks] = useState([
-    {
-      id:1,
-      title:"buy breakfast",
-      description:"buy milk and eggs",
-      date:"00/00/0000",
-      status:"completed"
-    }
-  ])
-
-  const handleAddTask = (newTask) =>{
-    settasks([...tasks, newTask])
-    setshowAdd(false)
-  }
+const AllTasks = ({tasks, onEdit, onDelete, handleStatus, onAddClick, handleEdit}) => {
+ 
   return (
     <div className=''>
       <h1 className='font-bold text-4xl m-4'>All Tasks</h1>
       
-      <div className="flex flex-wrap gap-4">
-        {tasks.map((tasks) =>(
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        {tasks.map((task) => (
+          <div 
+            key={task.id} 
+            className="flex flex-col justify-between p-4 min-h-[200px] shadow-md bg-amber-50 rounded-2xl relative"
+          >
+            <div className="flex-1 overflow-hidden">
+              <h1 className="text-2xl capitalize font-bold">{task.title}</h1>
+              
+              <div className="max-h-[70px] overflow-hidden text-gray-700 mt-1">
+                {task.description}
+              </div>
 
-          <div key={tasks.id} className='flex flex-col justify-between p-2 min-h-[180px] shadow-md m-2 bg-amber-50 rounded-2xl w-64'>
-          <div>
-
-            <h1 className='text-2xl font-bold'>{tasks.title}</h1>
-            <h2>{tasks.description}</h2>
-            <div className='mt-6'>{tasks.date}</div>
-            <div className='flex justify-between mt-1 gap-6'>
-              <p className='pr-3 pl-3 p-1 rounded-2xl bg-green-600'>{tasks.status}</p>
-          </div>
-              <button>edit</button>
-              <button>delete</button>
+              <div className="mt-2 text-sm text-gray-600">{task.date}</div>
             </div>
-        </div>
-        ))}
 
-        <button onClick={() => setshowAdd(true)}>
-          <div className='box flex flex-col items-center justify-center cursor-pointer p-6 h-38 m-2 bg-amber-50 rounded-2xl w-64'>
-            <lord-icon
-              src="https://cdn.lordicon.com/lzsupfwm.json"
-              trigger="hover"
-              delay="2000"
-              style={{ width: "70px", height: "70px" }}
-            >
-            </lord-icon>
-            <p className=''>Add Task</p>
+            <div className="mt-auto flex items-center justify-between pt-3 border-t border-gray-200">
+              <p className={`px-3 py-1 rounded-2xl text-white ${handleStatus(task.status)}`}>
+                {task.status}
+              </p>
+
+              <div className="flex gap-2">
+                <button onClick={() => onEdit(task.id)}>
+                  <img src="edittask.svg" alt="Edit" className="w-5 h-5" />
+                </button>
+                <button onClick={() => onDelete(task.id)}>
+                  <img src="delete.svg" alt="Delete" className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
           </div>
+        ))}
+        
+        <button 
+          className='flex flex-col items-center justify-center cursor-pointer p-6 min-h-[200px] bg-amber-50 rounded-2xl shadow-md' 
+          onClick={() => {onAddClick()}}
+        >
+          <lord-icon
+            src="https://cdn.lordicon.com/lzsupfwm.json"
+            trigger="hover"
+            delay="2000"
+            style={{ width: "70px", height: "70px" }}
+          >
+          </lord-icon>
+          <p className=''>Add Task</p>
         </button>
       </div>
-      {showAdd && (<Add onClose={()=> setshowAdd(false)}
-      onSave={handleAddTask}/>
-      )}
     </div>
   )
 }
